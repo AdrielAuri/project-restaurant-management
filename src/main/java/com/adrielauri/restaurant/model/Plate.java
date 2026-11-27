@@ -20,6 +20,7 @@ public class Plate {
 
     private BigDecimal price;
 
+//  Indica ao banco de dados como um enum será convertido e armazenado
     @Enumerated(EnumType.STRING)
     private Category category;
 
