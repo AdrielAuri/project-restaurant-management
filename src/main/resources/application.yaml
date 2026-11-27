@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: restaurante-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/restaurant
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
