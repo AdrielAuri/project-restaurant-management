@@ -1,7 +1,10 @@
 package com.adrielauri.restaurant.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import org.hibernate.validator.constraints.URL;
 
 import java.math.BigDecimal;
 
@@ -13,21 +16,31 @@ public class Plate {
     private Long id;
 
     @NotBlank(message = "Cannot be empty")
+    @Column(nullable = false, length = 100)
     private String plateName;
 
-    @NotBlank(message = "It cannot be empty")
+    @NotBlank(message = "Cannot be empty")
+    @Column(nullable = false, length = 500)
     private String description;
 
+    @NotBlank(message = "Cannot be empty")
+    @Positive(message = "The price must be greater than zero")
+    @Column(precision = 10, scale = 2, nullable = false) // Quantidade de digitos | casas decimais | impede valor null no BD
+    @Digits(integer = 8, fraction = 2, message = "The price has an invalid format ")
     private BigDecimal price;
 
 //  Indica ao banco de dados como um enum será convertido e armazenado
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
     private Category category;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
     private Availability availability;
 
     @NotBlank(message = "Must contain the URL link")
+    @Column(nullable = false)
+    @URL(message = "provide a valid URL")
     private String imageUrl;
 
     public Long getId() {

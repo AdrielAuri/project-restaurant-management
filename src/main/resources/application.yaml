@@ -5,3 +5,7 @@ spring:
     url: jdbc:postgresql://localhost:5432/restaurant
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+      # validate faz o Hibernate conferir, ao iniciar a API, se as tabelas correspondem às suas entidades Java
