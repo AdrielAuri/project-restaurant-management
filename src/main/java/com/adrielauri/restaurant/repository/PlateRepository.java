@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface plateRepository extends JpaRepository<Plate, Long> {
+public interface PlateRepository extends JpaRepository<Plate, Long> {
     Optional<Plate> findById(Long aLong);
 
 }
