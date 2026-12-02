@@ -3,6 +3,7 @@ package com.adrielauri.restaurant.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import org.hibernate.validator.constraints.URL;
 
@@ -23,7 +24,7 @@ public class Plate {
     @Column(nullable = false, length = 500)
     private String description;
 
-    @NotBlank(message = "Cannot be empty")
+    @NotNull(message = "The price is required")
     @Positive(message = "The price must be greater than zero")
     @Column(precision = 10, scale = 2, nullable = false) // Quantidade de digitos | casas decimais | impede valor null no BD
     @Digits(integer = 8, fraction = 2, message = "The price has an invalid format ")
@@ -39,7 +40,7 @@ public class Plate {
     private Availability availability;
 
     @NotBlank(message = "Must contain the URL link")
-    @Column(nullable = false)
+    @Column(nullable = false, length = 255)
     @URL(message = "provide a valid URL")
     private String imageUrl;
 

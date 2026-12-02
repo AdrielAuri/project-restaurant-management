@@ -7,5 +7,7 @@ spring:
     password: ${DB_PASSWORD}
   jpa:
     hibernate:
-      ddl-auto: validate
-      # validate faz o Hibernate conferir, ao iniciar a API, se as tabelas correspondem às suas entidades Java
+      ddl-auto: validate # validate faz o Hibernate conferir, ao iniciar a API, se as tabelas correspondem às suas entidades Java
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
