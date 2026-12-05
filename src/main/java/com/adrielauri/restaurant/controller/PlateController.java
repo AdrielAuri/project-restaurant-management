@@ -1,5 +1,7 @@
 package com.adrielauri.restaurant.controller;
 
+import com.adrielauri.restaurant.dto.request.PlateRequestDTO;
+import com.adrielauri.restaurant.dto.response.PlateResponseDTO;
 import com.adrielauri.restaurant.model.Plate;
 import com.adrielauri.restaurant.service.PlateService;
 import jakarta.validation.Valid;
@@ -29,11 +31,11 @@ public class PlateController {
 
 
     @PostMapping
-    public ResponseEntity<Map<String, Object>> save(@Valid @RequestBody Plate plate) {
-        plateService.save(plate);
+    public ResponseEntity<PlateResponseDTO> save(@Valid @RequestBody PlateRequestDTO dto) {
+        PlateResponseDTO response = plateService.save(dto);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(Map.of("message", "Plate successfully registered."));
+                .body(response);
     }
 
     @PutMapping
