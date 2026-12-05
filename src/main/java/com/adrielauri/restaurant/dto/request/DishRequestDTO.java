@@ -10,10 +10,10 @@ import org.hibernate.validator.constraints.URL;
 
 import java.math.BigDecimal;
 
-public record PlateRequestDTO(
+public record DishRequestDTO(
 
-        @NotBlank(message = "Plate name is required")
-        String plateName,
+        @NotBlank(message = "Dish name is required")
+        String dishName,
 
         @NotBlank(message = "Description is required")
         String description,

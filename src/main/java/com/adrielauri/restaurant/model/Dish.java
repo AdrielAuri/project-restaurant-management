@@ -10,7 +10,7 @@ import org.hibernate.validator.constraints.URL;
 import java.math.BigDecimal;
 
 @Entity
-public class Plate {
+public class Dish {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -18,7 +18,7 @@ public class Plate {
 
     @NotBlank(message = "Cannot be empty")
     @Column(nullable = false, length = 100)
-    private String plateName;
+    private String dishName;
 
     @NotBlank(message = "Cannot be empty")
     @Column(nullable = false, length = 500)
@@ -52,12 +52,12 @@ public class Plate {
         this.id = id;
     }
 
-    public String getPlateName() {
-        return plateName;
+    public String getDishName() {
+        return dishName;
     }
 
-    public void setPlateName(String plateName) {
-        this.plateName = plateName;
+    public void setDishName(String dishName) {
+        this.dishName = dishName;
     }
 
     public String getDescription() {
@@ -102,9 +102,9 @@ public class Plate {
 
     @Override
     public String toString() {
-        return "Plate{" +
+        return "Dish{" +
                 "id=" + id +
-                ", plateName='" + plateName + '\'' +
+                ", dishName='" + dishName + '\'' +
                 ", description='" + description + '\'' +
                 ", price=" + price +
                 ", category=" + category +

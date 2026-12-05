@@ -5,10 +5,10 @@ import com.adrielauri.restaurant.model.Category;
 
 import java.math.BigDecimal;
 
-public record PlateResponseDTO(
+public record DishResponseDTO(
 
         Long id,
-        String plateName,
+        String dishName,
         String description,
         BigDecimal price,
         Category category,

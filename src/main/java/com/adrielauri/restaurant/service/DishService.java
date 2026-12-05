@@ -1,0 +1,66 @@
+package com.adrielauri.restaurant.service;
+
+import com.adrielauri.restaurant.dto.request.DishRequestDTO;
+import com.adrielauri.restaurant.dto.response.DishResponseDTO;
+import com.adrielauri.restaurant.mapper.DishMapper;
+import com.adrielauri.restaurant.model.Dish;
+import com.adrielauri.restaurant.repository.DishRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class DishService {
+
+    private final DishRepository dishRepository;
+    private final DishMapper dishMapper;
+
+    public DishService(DishRepository dishRepository, DishMapper dishMapper) {
+        this.dishRepository = dishRepository;
+        this.dishMapper = dishMapper;
+    }
+
+//    1. stream: transforma a lista em um fluxo de elementos
+//    2. map: aplica uma filtragem em cada elemento
+//    3. plateMapper::toResponseDTO: é uma referência ao metodo que fará essa transformação
+//    4. reúne os resultados em uma nova lista
+
+    public List<DishResponseDTO> listAll() {
+        return dishRepository.findAll()
+                .stream()
+                .map(dishMapper::toResponseDTO)
+                .toList();
+    }
+
+    public Optional<DishResponseDTO> findById(Long id) {
+        return dishRepository.findById(id)
+                .map(dishMapper::toResponseDTO);
+    }
+
+    public DishResponseDTO save(DishRequestDTO dto) {
+        Dish dish = dishMapper.toEntity(dto); // converte para entidade
+        Dish dishSaved = dishRepository.save(dish); // persiste no banco de dados
+        return dishMapper.toResponseDTO(dishSaved); // converte para dto novamente
+    }
+
+    public DishResponseDTO update(Long id, DishRequestDTO dto) {
+        dishRepository.findById(id)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Plate not found")
+                );
+
+        Dish dish = dishMapper.toEntity(dto);
+        dish.setId(id);
+        Dish updatedDish = dishRepository.save(dish);
+        return dishMapper.toResponseDTO(updatedDish);
+    }
+
+    public boolean delete(Long id) {
+        if (dishRepository.existsById(id)) {
+            dishRepository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
+}
