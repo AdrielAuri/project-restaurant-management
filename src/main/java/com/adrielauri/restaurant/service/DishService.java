@@ -2,6 +2,7 @@ package com.adrielauri.restaurant.service;
 
 import com.adrielauri.restaurant.dto.request.DishRequestDTO;
 import com.adrielauri.restaurant.dto.response.DishResponseDTO;
+import com.adrielauri.restaurant.exception.DishNotFoundException;
 import com.adrielauri.restaurant.mapper.DishMapper;
 import com.adrielauri.restaurant.model.Dish;
 import com.adrielauri.restaurant.repository.DishRepository;
@@ -33,9 +34,12 @@ public class DishService {
                 .toList();
     }
 
-    public Optional<DishResponseDTO> findById(Long id) {
-        return dishRepository.findById(id)
-                .map(dishMapper::toResponseDTO);
+    public DishResponseDTO findById(Long id) {
+        Dish dish = dishRepository.findById(id)
+                .orElseThrow(() ->
+                        new DishNotFoundException("Dish not found with id: " + id)
+                );
+        return dishMapper.toResponseDTO(dish);
     }
 
     public DishResponseDTO save(DishRequestDTO dto) {
@@ -47,7 +51,7 @@ public class DishService {
     public DishResponseDTO update(Long id, DishRequestDTO dto) {
         dishRepository.findById(id)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Plate not found")
+                        new DishNotFoundException("Dish not found with id: " + id)
                 );
 
         Dish dish = dishMapper.toEntity(dto);

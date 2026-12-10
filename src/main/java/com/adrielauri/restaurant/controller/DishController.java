@@ -27,10 +27,7 @@ public class DishController {
 
     @GetMapping("/{id}")
     public ResponseEntity<DishResponseDTO> findById(@PathVariable Long id) {
-
-        return dishService.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        return ResponseEntity.ok(dishService.findById(id));
     }
 
     @PostMapping
