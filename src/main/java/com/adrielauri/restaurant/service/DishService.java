@@ -60,11 +60,12 @@ public class DishService {
         return dishMapper.toResponseDTO(updatedDish);
     }
 
-    public boolean delete(Long id) {
-        if (dishRepository.existsById(id)) {
-            dishRepository.deleteById(id);
-            return true;
-        }
-        return false;
+    public void delete(Long id) {
+        Dish dish = dishRepository.findById(id)
+                .orElseThrow(() ->
+                        new DishNotFoundException("Dish not found with id: " + id)
+                );
+
+        dishRepository.delete(dish);
     }
 }

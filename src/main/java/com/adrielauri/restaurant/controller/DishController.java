@@ -45,11 +45,7 @@ public class DishController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        boolean delete = dishService.delete(id);
-
-        if (!delete) {
-            return ResponseEntity.notFound().build();
-        }
+        dishService.delete(id);
         return ResponseEntity.noContent().build();
     }
 }
