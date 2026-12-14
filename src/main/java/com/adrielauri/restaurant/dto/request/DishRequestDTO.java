@@ -1,7 +1,6 @@
 package com.adrielauri.restaurant.dto.request;
 
 import com.adrielauri.restaurant.model.Availability;
-import com.adrielauri.restaurant.model.Category;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

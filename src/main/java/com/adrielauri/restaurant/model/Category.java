@@ -1,18 +1,56 @@
 package com.adrielauri.restaurant.model;
 
-public enum Category {
-    ENTRANCE("Entrance"),
-    MAIN_DISH("Main Dish"),
-    DESSERT("Dessert"),
-    DRINK("Drink");
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 
-    private final String DESCRIPTION;
+@Entity
+@Table(name = "category")
+public class Category {
 
-    Category(String description) {
-        this.DESCRIPTION = description;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank(message = "Cannot be empty")
+    @Column(nullable = false, length = 100)
+    private String name;
+
+    @Column(length = 255)
+    private String description;
+
+    public Long getId() {
+        return id;
     }
 
-    public String getDESCRIPTION() {
-        return DESCRIPTION;
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public Category() {
+    }
+
+    @Override
+    public String toString() {
+        return "Category{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", description='" + description + '\'' +
+                '}';
     }
 }
