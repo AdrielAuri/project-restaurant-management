@@ -10,8 +10,10 @@ public record DishResponseDTO(
         String dishName,
         String description,
         BigDecimal price,
-        Category category,
+        Long categoryId,
+        String categoryName,
         Availability availability,
         String imageUrl
 
-) {}
+) {
+}

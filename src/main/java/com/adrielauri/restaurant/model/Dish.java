@@ -30,9 +30,8 @@ public class Dish {
     @Digits(integer = 8, fraction = 2, message = "The price has an invalid format ")
     private BigDecimal price;
 
-//  Indica ao banco de dados como um enum será convertido e armazenado
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 30)
+    @ManyToOne
+    @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
     @Enumerated(EnumType.STRING)
