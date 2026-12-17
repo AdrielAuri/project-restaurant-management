@@ -4,12 +4,12 @@ import com.adrielauri.restaurant.dto.request.DishRequestDTO;
 import com.adrielauri.restaurant.dto.response.DishResponseDTO;
 import com.adrielauri.restaurant.exception.DishNotFoundException;
 import com.adrielauri.restaurant.mapper.DishMapper;
+import com.adrielauri.restaurant.model.Availability;
 import com.adrielauri.restaurant.model.Dish;
 import com.adrielauri.restaurant.repository.DishRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class DishService {
@@ -23,7 +23,7 @@ public class DishService {
     }
 
 //    1. stream: transforma a lista em um fluxo de elementos
-//    2. map: aplica uma filtragem em cada elemento
+//    2. map: aplica uma conversão em cada elemento
 //    3. plateMapper::toResponseDTO: é uma referência ao metodo que fará essa transformação
 //    4. reúne os resultados em uma nova lista
 
@@ -68,4 +68,29 @@ public class DishService {
 
         dishRepository.delete(dish);
     }
+
+    public List<DishResponseDTO> findByName (String dishName){
+        List<DishResponseDTO> dishes = dishRepository.findByDishNameContainingIgnoreCase(dishName)
+                .stream()
+                .map(dishMapper::toResponseDTO)
+                .toList();
+        return dishes;
+    }
+
+    public List<DishResponseDTO> findByCategoryId (Long categoryId){
+        List<DishResponseDTO> dishes = dishRepository.findByCategory_Id(categoryId)
+                .stream()
+                .map(dishMapper::toResponseDTO)
+                .toList();
+        return dishes;
+    }
+
+    public List<DishResponseDTO> findByAvailability (Availability availability){
+        List<DishResponseDTO> dishes = dishRepository.findByAvailability(availability)
+                .stream()
+                .map(dishMapper::toResponseDTO)
+                .toList();
+        return dishes;
+    }
+
 }

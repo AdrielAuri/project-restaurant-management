@@ -2,12 +2,14 @@ package com.adrielauri.restaurant.controller;
 
 import com.adrielauri.restaurant.dto.request.DishRequestDTO;
 import com.adrielauri.restaurant.dto.response.DishResponseDTO;
+import com.adrielauri.restaurant.model.Availability;
 import com.adrielauri.restaurant.service.DishService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @CrossOrigin(origins = "*") // Usado apenas para desenvolvimento. Será restringido futuramente.
 @RestController
@@ -28,6 +30,21 @@ public class DishController {
     @GetMapping("/{id}")
     public ResponseEntity<DishResponseDTO> findById(@PathVariable Long id) {
         return ResponseEntity.ok(dishService.findById(id));
+    }
+
+    @GetMapping("/search")
+    public List<DishResponseDTO> findByName(@RequestParam String name) {
+        return dishService.findByName(name);
+    }
+
+    @GetMapping("/category/{categoryId}")
+    public List<DishResponseDTO> findByCategoryId(@PathVariable Long categoryId) {
+        return dishService.findByCategoryId(categoryId);
+    }
+
+    @GetMapping("/availability/{availability}")
+    public List<DishResponseDTO> findByAvailability(@PathVariable Availability availability) {
+        return dishService.findByAvailability(availability);
     }
 
     @PostMapping

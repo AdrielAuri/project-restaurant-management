@@ -1,13 +1,17 @@
 package com.adrielauri.restaurant.repository;
 
+import com.adrielauri.restaurant.model.Availability;
 import com.adrielauri.restaurant.model.Dish;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 
-import java.util.Optional;
+import java.util.List;
 
-@Repository
 public interface DishRepository extends JpaRepository<Dish, Long> {
-    Optional<Dish> findById(Long id);
+
+    List<Dish> findByDishNameContainingIgnoreCase(String dishName);
+
+    List<Dish> findByCategory_Id(Long categoryId);
+
+    List<Dish> findByAvailability(Availability availability);
 
 }

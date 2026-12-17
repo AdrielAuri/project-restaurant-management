@@ -4,7 +4,6 @@ import com.adrielauri.restaurant.dto.request.CategoryRequestDTO;
 import com.adrielauri.restaurant.dto.response.CategoryResponseDTO;
 import com.adrielauri.restaurant.service.CategoryService;
 import jakarta.validation.Valid;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
