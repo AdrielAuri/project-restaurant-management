@@ -16,7 +16,7 @@ public class GlobalExceptionHandler {
 
     // 1. Quando ocorre o erro informado no @ExceptionHandler executa o metodo, assim não precisa tratar sempre
     // 2. Obtem a mensagem de validação no ex.getBindingResult
-    // 3. Constroi i Error =ResponseDTO
+    // 3. Constroi i Error = ResponseDTO
     // 4. Retorna a resposta http
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -92,6 +92,23 @@ public class GlobalExceptionHandler {
         );
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
+    @ExceptionHandler(InvalidSortParameterException.class)
+    public ResponseEntity<ErrorResponseDTO> handleInvalidSortParameterException(
+            InvalidSortParameterException ex,
+            HttpServletRequest request
+    ) {
+
+        ErrorResponseDTO error = new ErrorResponseDTO(
+                LocalDateTime.now(),
+                HttpStatus.BAD_REQUEST.value(),
+                HttpStatus.BAD_REQUEST.getReasonPhrase(),
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 
 }

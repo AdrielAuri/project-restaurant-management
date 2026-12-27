@@ -3,10 +3,12 @@ package com.adrielauri.restaurant.service;
 import com.adrielauri.restaurant.dto.request.DishRequestDTO;
 import com.adrielauri.restaurant.dto.response.DishResponseDTO;
 import com.adrielauri.restaurant.exception.DishNotFoundException;
+import com.adrielauri.restaurant.exception.InvalidSortParameterException;
 import com.adrielauri.restaurant.mapper.DishMapper;
 import com.adrielauri.restaurant.model.Availability;
 import com.adrielauri.restaurant.model.Dish;
 import com.adrielauri.restaurant.repository.DishRepository;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -69,7 +71,7 @@ public class DishService {
         dishRepository.delete(dish);
     }
 
-    public List<DishResponseDTO> findByName (String dishName){
+    public List<DishResponseDTO> findByName(String dishName) {
         List<DishResponseDTO> dishes = dishRepository.findByDishNameContainingIgnoreCase(dishName)
                 .stream()
                 .map(dishMapper::toResponseDTO)
@@ -77,7 +79,7 @@ public class DishService {
         return dishes;
     }
 
-    public List<DishResponseDTO> findByCategoryId (Long categoryId){
+    public List<DishResponseDTO> findByCategoryId(Long categoryId) {
         List<DishResponseDTO> dishes = dishRepository.findByCategory_Id(categoryId)
                 .stream()
                 .map(dishMapper::toResponseDTO)
@@ -85,7 +87,7 @@ public class DishService {
         return dishes;
     }
 
-    public List<DishResponseDTO> findByAvailability (Availability availability){
+    public List<DishResponseDTO> findByAvailability(Availability availability) {
         List<DishResponseDTO> dishes = dishRepository.findByAvailability(availability)
                 .stream()
                 .map(dishMapper::toResponseDTO)
@@ -93,4 +95,24 @@ public class DishService {
         return dishes;
     }
 
+    public List<DishResponseDTO> findAllSorted(String sortBy, String direction) {
+
+        if (!"price".equals(sortBy) && !"dishName".equals(sortBy)) {
+            throw new InvalidSortParameterException("Invalid sorting field: " + sortBy);
+        }
+
+        if (!"ASC".equalsIgnoreCase(direction) &&
+                !"DESC".equalsIgnoreCase(direction)) {
+            throw new InvalidSortParameterException("Invalid sorting direction: " + direction);
+        }
+
+        Sort sort = direction.equalsIgnoreCase("DESC")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        return dishRepository.findAll(sort)
+                .stream()
+                .map(dishMapper::toResponseDTO)
+                .toList();
+    }
 }

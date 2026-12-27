@@ -47,6 +47,13 @@ public class DishController {
         return dishService.findByAvailability(availability);
     }
 
+    @GetMapping("/sort")
+    public List<DishResponseDTO> findAllSorted(
+            @RequestParam(defaultValue = "dishName") String sortBy,
+            @RequestParam(defaultValue = "ASC") String direction) {
+        return dishService.findAllSorted(sortBy, direction);
+    }
+
     @PostMapping
     public ResponseEntity<DishResponseDTO> save(@Valid @RequestBody DishRequestDTO dto) {
         DishResponseDTO response = dishService.save(dto);
