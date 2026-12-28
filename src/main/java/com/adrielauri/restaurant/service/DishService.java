@@ -26,11 +26,6 @@ public class DishService {
         this.dishMapper = dishMapper;
     }
 
-//    1. stream: transforma a lista em um fluxo de elementos
-//    2. map: aplica uma conversão em cada elemento
-//    3. plateMapper::toResponseDTO: é uma referência ao metodo que fará essa transformação
-//    4. reúne os resultados em uma nova lista
-
     public Page<DishResponseDTO> findAll(Pageable pageable) {
         return dishRepository.findAll(pageable)
                 .map(dishMapper::toResponseDTO);
@@ -71,28 +66,19 @@ public class DishService {
         dishRepository.delete(dish);
     }
 
-    public List<DishResponseDTO> findByName(String dishName) {
-        List<DishResponseDTO> dishes = dishRepository.findByDishNameContainingIgnoreCase(dishName)
-                .stream()
-                .map(dishMapper::toResponseDTO)
-                .toList();
-        return dishes;
+    public Page<DishResponseDTO> findByName(String dishName, Pageable pageable) {
+        return dishRepository.findByDishNameContainingIgnoreCase(dishName, pageable)
+                .map(dishMapper::toResponseDTO);
     }
 
-    public List<DishResponseDTO> findByCategoryId(Long categoryId) {
-        List<DishResponseDTO> dishes = dishRepository.findByCategory_Id(categoryId)
-                .stream()
-                .map(dishMapper::toResponseDTO)
-                .toList();
-        return dishes;
+    public Page<DishResponseDTO> findByCategoryId(Long categoryId, Pageable pageable) {
+        return dishRepository.findByCategory_Id(categoryId, pageable)
+                .map(dishMapper::toResponseDTO);
     }
 
-    public List<DishResponseDTO> findByAvailability(Availability availability) {
-        List<DishResponseDTO> dishes = dishRepository.findByAvailability(availability)
-                .stream()
-                .map(dishMapper::toResponseDTO)
-                .toList();
-        return dishes;
+    public Page<DishResponseDTO> findByAvailability(Availability availability, Pageable pageable) {
+        return dishRepository.findByAvailability(availability, pageable)
+                .map(dishMapper::toResponseDTO);
     }
 
     public List<DishResponseDTO> findAllSorted(String sortBy, String direction) {

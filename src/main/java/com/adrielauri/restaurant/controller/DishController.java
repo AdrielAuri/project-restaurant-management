@@ -7,6 +7,7 @@ import com.adrielauri.restaurant.service.DishService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -34,18 +35,18 @@ public class DishController {
     }
 
     @GetMapping("/search")
-    public List<DishResponseDTO> findByName(@RequestParam String name) {
-        return dishService.findByName(name);
+    public Page<DishResponseDTO> findByName(@RequestParam String name, Pageable pageable) {
+        return dishService.findByName(name, pageable);
     }
 
     @GetMapping("/category/{categoryId}")
-    public List<DishResponseDTO> findByCategoryId(@PathVariable Long categoryId) {
-        return dishService.findByCategoryId(categoryId);
+    public Page<DishResponseDTO> findByCategoryId(@PathVariable Long categoryId, Pageable pageable) {
+        return dishService.findByCategoryId(categoryId, pageable);
     }
 
     @GetMapping("/availability/{availability}")
-    public List<DishResponseDTO> findByAvailability(@PathVariable Availability availability) {
-        return dishService.findByAvailability(availability);
+    public Page<DishResponseDTO> findByAvailability(@PathVariable Availability availability, Pageable pageable) {
+        return dishService.findByAvailability(availability, pageable);
     }
 
     @GetMapping("/sort")
@@ -58,7 +59,7 @@ public class DishController {
     @PostMapping
     public ResponseEntity<DishResponseDTO> save(@Valid @RequestBody DishRequestDTO dto) {
         DishResponseDTO response = dishService.save(dto);
-        return ResponseEntity.status(201).body(response);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @PutMapping("/{id}")

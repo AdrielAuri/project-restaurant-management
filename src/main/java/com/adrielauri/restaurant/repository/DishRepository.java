@@ -2,16 +2,16 @@ package com.adrielauri.restaurant.repository;
 
 import com.adrielauri.restaurant.model.Availability;
 import com.adrielauri.restaurant.model.Dish;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
-
-import java.util.List;
 
 public interface DishRepository extends JpaRepository<Dish, Long> {
 
-    List<Dish> findByDishNameContainingIgnoreCase(String dishName);
+    Page<Dish> findByDishNameContainingIgnoreCase(String dishName, Pageable pageable);
 
-    List<Dish> findByCategory_Id(Long categoryId);
+    Page<Dish> findByCategory_Id(Long categoryId, Pageable pageable);
 
-    List<Dish> findByAvailability(Availability availability);
+    Page<Dish> findByAvailability(Availability availability, Pageable pageable);
 
 }
