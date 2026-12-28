@@ -8,6 +8,8 @@ import com.adrielauri.restaurant.mapper.DishMapper;
 import com.adrielauri.restaurant.model.Availability;
 import com.adrielauri.restaurant.model.Dish;
 import com.adrielauri.restaurant.repository.DishRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
@@ -29,11 +31,9 @@ public class DishService {
 //    3. plateMapper::toResponseDTO: é uma referência ao metodo que fará essa transformação
 //    4. reúne os resultados em uma nova lista
 
-    public List<DishResponseDTO> listAll() {
-        return dishRepository.findAll()
-                .stream()
-                .map(dishMapper::toResponseDTO)
-                .toList();
+    public Page<DishResponseDTO> findAll(Pageable pageable) {
+        return dishRepository.findAll(pageable)
+                .map(dishMapper::toResponseDTO);
     }
 
     public DishResponseDTO findById(Long id) {
@@ -115,4 +115,7 @@ public class DishService {
                 .map(dishMapper::toResponseDTO)
                 .toList();
     }
+
+
+
 }

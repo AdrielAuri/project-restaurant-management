@@ -5,11 +5,12 @@ import com.adrielauri.restaurant.dto.response.DishResponseDTO;
 import com.adrielauri.restaurant.model.Availability;
 import com.adrielauri.restaurant.service.DishService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @CrossOrigin(origins = "*") // Usado apenas para desenvolvimento. Será restringido futuramente.
 @RestController
@@ -23,8 +24,8 @@ public class DishController {
     }
 
     @GetMapping
-    public List<DishResponseDTO> listAll() {
-        return dishService.listAll();
+    public Page<DishResponseDTO> findAll(Pageable pageable) {
+        return dishService.findAll(pageable);
     }
 
     @GetMapping("/{id}")
