@@ -11,8 +11,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @CrossOrigin(origins = "*") // Usado apenas para desenvolvimento. Será restringido futuramente.
 @RestController
 @RequestMapping("/dish")
@@ -47,13 +45,6 @@ public class DishController {
     @GetMapping("/availability/{availability}")
     public Page<DishResponseDTO> findByAvailability(@PathVariable Availability availability, Pageable pageable) {
         return dishService.findByAvailability(availability, pageable);
-    }
-
-    @GetMapping("/sort")
-    public List<DishResponseDTO> findAllSorted(
-            @RequestParam(defaultValue = "dishName") String sortBy,
-            @RequestParam(defaultValue = "ASC") String direction) {
-        return dishService.findAllSorted(sortBy, direction);
     }
 
     @PostMapping

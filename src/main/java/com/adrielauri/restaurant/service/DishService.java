@@ -13,8 +13,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
 @Service
 public class DishService {
 
@@ -27,6 +25,8 @@ public class DishService {
     }
 
     public Page<DishResponseDTO> findAll(Pageable pageable) {
+        validateSort(pageable);
+
         return dishRepository.findAll(pageable)
                 .map(dishMapper::toResponseDTO);
     }
@@ -67,41 +67,37 @@ public class DishService {
     }
 
     public Page<DishResponseDTO> findByName(String dishName, Pageable pageable) {
+        validateSort(pageable);
+
         return dishRepository.findByDishNameContainingIgnoreCase(dishName, pageable)
                 .map(dishMapper::toResponseDTO);
     }
 
     public Page<DishResponseDTO> findByCategoryId(Long categoryId, Pageable pageable) {
+        validateSort(pageable);
+
         return dishRepository.findByCategory_Id(categoryId, pageable)
                 .map(dishMapper::toResponseDTO);
     }
 
     public Page<DishResponseDTO> findByAvailability(Availability availability, Pageable pageable) {
+        validateSort(pageable);
+
         return dishRepository.findByAvailability(availability, pageable)
                 .map(dishMapper::toResponseDTO);
     }
 
-    public List<DishResponseDTO> findAllSorted(String sortBy, String direction) {
+    private void validateSort(Pageable pageable) {
 
-        if (!"price".equals(sortBy) && !"dishName".equals(sortBy)) {
-            throw new InvalidSortParameterException("Invalid sorting field: " + sortBy);
+        for (Sort.Order order : pageable.getSort()) {
+
+            String property = order.getProperty();
+
+            if (!"price".equals(property) && !"dishName".equals(property)) {
+                throw new InvalidSortParameterException(
+                        "Invalid sorting field: " + property
+                );
+            }
         }
-
-        if (!"ASC".equalsIgnoreCase(direction) &&
-                !"DESC".equalsIgnoreCase(direction)) {
-            throw new InvalidSortParameterException("Invalid sorting direction: " + direction);
-        }
-
-        Sort sort = direction.equalsIgnoreCase("DESC")
-                ? Sort.by(sortBy).descending()
-                : Sort.by(sortBy).ascending();
-
-        return dishRepository.findAll(sort)
-                .stream()
-                .map(dishMapper::toResponseDTO)
-                .toList();
     }
-
-
-
 }
